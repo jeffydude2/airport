@@ -1,87 +1,162 @@
-<?php 
-$tz_MNL = new DateTimeZone('Asia/Manila');
-$tz_MEL = new DateTimeZone('Australia/Melbourne');
-$tz_HKG = new DateTimeZone('Asia/Hong_Kong');
-$tz_SIN = new DateTimeZone('Asia/Singapore');
-$tz_NRT = new DateTimeZone('Asia/Tokyo');
+<!--Tan, Jefferson S.
+    January 24 2026
+    WD 203
+    HandsOnMod8 -->
 
-$HKG = new DateTime('now', $tz_HKG);
-$SIN = new DateTime('now', $tz_SIN);
-$NRT = new DateTime('now', $tz_NRT);
+
+<?php
+$tz_MNL = new DateTimeZone('Asia/Manila');
+$tz_TYO = new DateTimeZone('Asia/Tokyo');
+$tz_SIN = new DateTimeZone('Asia/Singapore');
+$tz_HKG = new DateTimeZone('Asia/Hong_Kong');
+$tz_MEL = new DateTimeZone('Australia/Melbourne');
+
 $MNL = new DateTime('now', $tz_MNL);
-$MEL = new DateTime('now', $tz_MEL);
+$TYO = new DateTime('now', $tz_TYO);
+$SIN = new DateTime('now', $tz_SIN);
+$HKG = new DateTime('now', $tz_HKG);
 
 $international = [
-    ['flight' => 'JIA 212', 'dest' => 'Tokyo (NRT)', 'time' => '15:40', 'gate' => 'G12', 'status' => 'Boarding'],
-    ['flight' => '5J 808', 'dest' => 'Singapore (SIN)', 'time' => '16:10', 'gate' => 'G08', 'status' => 'Delayed'],
-    ['flight' => 'CX 904', 'dest' => 'Hong Kong (HKG)', 'time' => '17:00', 'gate' => 'G03', 'status' => 'On Time'],
+    [
+        'flightNo'  => 'JIA 2412',
+        'from'      => 'Manila (MNL)',
+        'to'        => 'Tokyo (NRT)',
+        'img'       => 'images/tokyo.webp',
+        'originTZ'  => $tz_MNL,
+        'destTZ'    => $tz_TYO,
+        'dep'       => '2026-01-25 15:40',
+        'duration'  => 240,
+        'status'    => 'Boarding'
+    ],
+    [
+        'flightNo'  => '5J 8308',
+        'from'      => 'Manila (MNL)',
+        'to'        => 'Singapore (SIN)',
+        'img'       => 'images/singapore.webp',
+        'originTZ'  => $tz_MNL,
+        'destTZ'    => $tz_SIN,
+        'dep'       => '2026-01-25 16:10',
+        'duration'  => 210,
+        'status'    => 'Delayed'
+    ],
+    [
+        'flightNo'  => 'CX 9014',
+        'from'      => 'Manila (MNL)',
+        'to'        => 'Hong Kong (HKG)',
+        'img'       => 'images/hongkong.jpg',
+        'originTZ'  => $tz_MNL,
+        'destTZ'    => $tz_HKG,
+        'dep'       => '2026-01-25 17:00',
+        'duration'  => 120,
+        'status'    => 'On Time'
+    ],
+    [
+        'flightNo'  => 'SQ 9011',
+        'from'      => 'Manila (MNL)',
+        'to'        => 'Singapore (SIN)',
+        'img'       => 'images/singapore.webp',
+        'originTZ'  => $tz_MNL,
+        'destTZ'    => $tz_SIN,
+        'dep'       => '2026-01-25 18:20',
+        'duration'  => 215,
+        'status'    => 'Boarding'
+    ],
+    [
+        'flightNo'  => 'QF 0120',
+        'from'      => 'Manila (MNL)',
+        'to'        => 'Melbourne (MEL)',
+        'img'       => 'images/melbourne.jpg',
+        'originTZ'  => $tz_MNL,
+        'destTZ'    => $tz_MEL,
+        'dep'       => '2026-01-25 19:10',
+        'duration'  => 480,
+        'status'    => 'On Time'
+    ]
 ];
 
 $domestic = [
-    ['flight' => 'JIA 1832', 'dest' => 'Cebu (CEB)', 'time' => '14:55', 'gate' => 'D04', 'status' => 'Boarding'],
-    ['flight' => 'DG 6517', 'dest' => 'Davao (DVO)', 'time' => '15:30', 'gate' => 'D09', 'status' => 'On Time'],
-    ['flight' => 'Z2 432', 'dest' => 'Iloilo (ILO)', 'time' => '16:05', 'gate' => 'D01', 'status' => 'Departed'],
+    [
+        'flightNo'  => 'JIA 1832',
+        'to'        => 'Cebu (CEB)',
+        'img'       => 'images/cebu.jpg',
+        'dep'       => '2026-01-25 14:55',
+        'duration'  => 90,
+        'status'    => 'Boarding'
+    ],
+    [
+        'flightNo'  => 'DG 6517',
+        'to'        => 'Davao (DVO)',
+        'img'       => 'images/davao.jpg',
+        'dep'       => '2026-01-25 15:30',
+        'duration'  => 120,
+        'status'    => 'On Time'
+    ],
+    [
+        'flightNo'  => 'Z2 4332',
+        'to'        => 'Iloilo (ILO)',
+        'img'       => 'images/iloilo.jpg',
+        'dep'       => '2026-01-25 16:05',
+        'duration'  => 70,
+        'status'    => 'Departed'
+    ],
+    [
+        'flightNo'  => 'JIA 1234',
+        'to'        => 'Bacolod (BCD)',
+        'img'       => 'images/bacolod.jpg',
+        'dep'       => '2026-01-25 16:45',
+        'duration'  => 75,
+        'status'    => 'Delayed'
+    ],
+    [
+        'flightNo'  => 'PR 1022',
+        'to'        => 'Palawan (PAL)',
+        'img'       => 'images/palawan.webp',
+        'dep'       => '2026-01-25 17:30',
+        'duration'  => 95,
+        'status'    => 'On Time'
+    ]
 ];
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Timezones</title>
-    <link rel="stylesheet" href="styles.css" />
+    <meta charset="UTF-8">
+    <title>Airport</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <div class="header">
-            <h1>Jade International Airport</h1>
-            <p>MNL: <?= $MNL->format('F j, Y g:i A') ?></p>
-        </div>
-    </header>
 
-    
+<header>
+    <h1>Jade International Airport</h1>
+    <p>MNL: <?= $MNL->format('F j, Y g:i A') ?></p>
+</header>
+
 <main class="container">
 
     <section class="board">
         <h2>International Departures</h2>
         <div class="grid">
 
-            <div class="card">
-                <img src="images/tokyo.webp" alt="JIA Logo" class="card-img">
-                <h3>JIA 212</h3>
-                <p>From Manila (MNL) to Tokyo (NRT)</p>
-                <p>Departure: 15:40</p>
-                <p>Gate: G12</p>
-                <p class="status boarding">Boarding</p>
-            </div>
-
-            <div class="card">
-                <img src="images/singapore.webp" alt="JIA Logo" class="card-img">
-                <h3>5J 808</h3>
-                <p>From Manila (MNL) to Singapore (SIN)</p>
-                <p>Departure: 16:10</p>
-                <p>Gate: G08</p>
-                <p class="status delayed">Delayed</p>
-            </div>
-
-            <div class="card">
-                <img src="images/hongkong.jpg" alt="JIA Logo" class="card-img">
-                <h3>CX 904</h3>
-                <p>From Manila (MNL) to Hong Kong (HKG)</p>
-                <p>Departure: 17:00</p>
-                <p>Gate: G03</p>
-                <p class="status ontime">On Time</p>
-            </div>
-
-            <div class="card">
-                <img src="images/singapore.webp" alt="JIA Logo" class="card-img">
-                <h3>SQ 901</h3>
-                <p>From Manila (MNL) to Singapore (SIN)</p>
-                <p>Departure: 18:20</p>
-                <p>Gate: G09</p>
-                <p class="status boarding">Boarding</p>
-            </div>
+            <?php foreach ($international as $f): ?>
+                <?php
+                $dep = new DateTime($f['dep'], $f['originTZ']);
+                $arr = clone $dep;
+                $arr->add(new DateInterval('PT' . $f['duration'] . 'M'));
+                $dur = $dep->diff($arr);
+                ?>
+                <div class="card">
+                    <img src="<?= $f['img'] ?>" class="card-img" alt="">
+                    <h3><?= $f['flightNo'] ?></h3>
+                    <p><?= $f['from'] ?> → <?= $f['to'] ?></p>
+                    <p>Departure: <?= $dep->format('M j, g:i A') ?> (<?= $f['originTZ']->getName() ?>)</p>
+                    <p>Arrival: <?= $arr->format('M j, g:i A') ?> (<?= $f['destTZ']->getName() ?>)</p>
+                    <p>Duration: <?= $dur->h ?>h <?= $dur->i ?>m</p>
+                    <p class="status <?= strtolower(str_replace(' ', '', $f['status'])) ?>">
+                        <?= $f['status'] ?>
+                    </p>
+                </div>
+            <?php endforeach; ?>
 
         </div>
     </section>
@@ -90,53 +165,41 @@ $domestic = [
         <h2>Domestic Departures</h2>
         <div class="grid">
 
-            <div class="card">
-                <img src="images/cebu.jpg" alt="JIA Logo" class="card-img">
-                <h3>JIA 1832</h3>
-                <p>From Manila (MNL) to Cebu (CEB)</p>
-                <p>Departure: 14:55</p>
-                <p>Gate: D04</p>
-                <p class="status boarding">Boarding</p>
-            </div>
-
-            <div class="card">
-                <img src="images/davao.jpg" alt="JIA Logo" class="card-img">
-                <h3>DG 6517</h3>
-                <p>From Manila (MNL) to Davao (DVO)</p>
-                <p>Departure: 15:30</p>
-                <p>Gate: D09</p>
-                <p class="status ontime">On Time</p>
-            </div>  
-
-            <div class="card">
-                <img src="images/iloilo.jpg" alt="JIA Logo" class="card-img">
-                <h3>Z2 432</h3>
-                <p>From Manila (MNL) to Iloilo (ILO)</p>
-                <p>Departure: 16:05</p>
-                <p>Gate: D01</p>
-                <p class="status departed">Departed</p>
-            </div>
-
-            <div class="card">
-                <img src="images/bacolod.jpg" alt="JIA Logo" class="card-img">
-                <h3>JIA 124</h3>
-                <p>From Manila (MNL) to Bacolod (BCD)</p>
-                <p>Departure: 16:45</p>
-                <p>Gate: D06</p>
-                <p class="status delayed">Delayed</p>
-            </div>
+            <?php foreach ($domestic as $f): ?>
+                <?php
+                $dep = new DateTime($f['dep'], $tz_MNL);
+                $arr = clone $dep;
+                $arr->modify('+' . $f['duration'] . ' minutes');
+                $dur = $dep->diff($arr);
+                ?>
+                <div class="card">
+                    <img src="<?= $f['img'] ?>" class="card-img" alt="">
+                    <h3><?= $f['flightNo'] ?></h3>
+                    <p>Manila (MNL) → <?= $f['to'] ?></p>
+                    <p>Departure: <?= $dep->format('M j, g:i A') ?> (Asia/Manila)</p>
+                    <p>Arrival: <?= $arr->format('g:i A') ?></p>
+                    <p>Duration: <?= $dur->h ?>h <?= $dur->i ?>m</p>
+                    <p class="status <?= strtolower(str_replace(' ', '', $f['status'])) ?>">
+                        <?= $f['status'] ?>
+                    </p>
+                </div>
+            <?php endforeach; ?>
 
         </div>
     </section>
 
 </main>
-<div class="other-tz">
 
-<p>MNL: <?= $MNL->format('F j, Y g:i A') ?>
-            HKG: <?= $HKG->format('F j, Y g:i A') ?> <br>
-SIN: <?= $SIN->format('F j, Y g:i A') ?>
-            NRT: <?= $NRT->format('F j, Y g:i A') ?></p>
+<div class="other-tz">
+    <p>
+        MNL: <?= $MNL->format('F j, Y g:i A') ?><br>
+        HKG: <?= $HKG->format('F j, Y g:i A') ?><br>
+        SIN: <?= $SIN->format('F j, Y g:i A') ?><br>
+        Tokyo: <?= $TYO->format('F j, Y g:i A') ?>
+    </p>
 </div>
+
+<?php include 'includes/footer.php'; ?>
 
 </body>
 </html>
